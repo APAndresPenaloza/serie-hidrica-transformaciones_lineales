@@ -11,8 +11,8 @@ reúne esta serie y el proyecto de Álgebra Lineal Aplicada (transformaciones li
 transformaciones lineales» (red, embalse, planta) NO es el proyecto de álgebra lineal y no va en el repositorio. SITIO de respaldo de informe.js, extraer.cjs y rios_informe.cjs ya apunta al repo nuevo. sincronizar.mjs
 no toca la carpeta del simulador 9 (otro prefijo). Un solo póster de 90 × 120 cm (POSTER/Poster_Simulaciones_3D_del_Agua_90x120*), titulado «Álgebra y Geometría
 Analítica · Álgebra Lineal Aplicada» (la serie no es solo de álgebra lineal). Docentes: Luis Mario Duarte Sánchez (AGA),
-Ellery Gregorio Chacuto López (ALA), David De León y Jaris González (ICAT) y Katherine Obeid (Introducción a la
-Ingeniería del Agua; la profesora de química).
+Ellery Gregorio Chacuto López (ALA), David De León, Jaris González y Katherine
+Obeid, la profesora de química (ICAT, Introducción a las Ciencias del Agua y a la Tecnología).
 
 ## Proyectos nuevos (carpetas hermanas dentro de /home/claude/serie)
 | id | carpeta | caso de referencia | reloj |

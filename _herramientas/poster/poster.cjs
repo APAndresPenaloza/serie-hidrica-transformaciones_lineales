@@ -244,10 +244,9 @@ async function icono(Comp, color = 'FFFFFF') {
     { text: 'Ingeniería del Agua y Desarrollo Sostenible · USM · 2026-II', options: { color: C.suave, fontSize: 16 } },
   ], { x: M + qp + 0.45, y: yp + 0.5, w: 6.75, h: 2.5, fontSize: 23, valign: 'middle', lineSpacingMultiple: 1.02, objectName: 'Página del repositorio' });
   const cursos = [
-    ['Álgebra y Geometría Analítica', 'Luis Mario Duarte Sánchez', 'Rectas, parábolas, potencias, exponenciales y funciones periódicas, con los valores sustituidos.', 5.15],
-    ['Álgebra Lineal Aplicada', 'Ellery Gregorio Chacuto López', 'Rotación, homotecia, cizallamiento, escalamiento y reflexión en R² y R³; la red como matriz y los trazadores.', 5.15],
-    ['Introducción a las Ciencias del Agua y a la Tecnología', 'David\u00A0Ricardo\u00A0De\u00A0León\u00A0Pérez · Jaris\u00A0Jesid\u00A0González\u00A0Moreno', 'Ciclo hidrológico y balance P\u00A0=\u00A0ETR\u00A0+\u00A0Q\u00A0+\u00A0ΔS, cuencas, calidad y tecnologías del agua.', 5.95],
-    ['Introducción a la Ingeniería del Agua', 'Katherine Obeid', 'Química del agua: oxígeno disuelto, DBO, pH, salinidad y nutrientes en lagunas, lagos, ríos, ciénagas y el mar.', 5.15],
+    ['Álgebra y Geometría Analítica', 'Luis Mario Duarte Sánchez', 'Rectas, parábolas, potencias, exponenciales y funciones periódicas, con los valores sustituidos.', 6.55],
+    ['Álgebra Lineal Aplicada', 'Ellery Gregorio Chacuto López', 'Rotación, homotecia, cizallamiento, escalamiento y reflexión en R² y R³; la red como matriz y los trazadores.', 6.55],
+    ['Introducción a las Ciencias del Agua y a la Tecnología', 'David\u00A0Ricardo\u00A0De\u00A0León\u00A0Pérez · Jaris\u00A0Jesid\u00A0González\u00A0Moreno · Katherine\u00A0Obeid', 'Ciclo hidrológico y balance P\u00A0=\u00A0ETR\u00A0+\u00A0Q\u00A0+\u00A0ΔS; química y calidad del agua (oxígeno disuelto, DBO, pH, salinidad y nutrientes); cuencas y tecnologías del agua.', 8.3],
   ];
   const gc = 0.4;
   let xc = W - M - cursos.reduce((a, c) => a + c[3], 0) - (cursos.length - 1) * gc;

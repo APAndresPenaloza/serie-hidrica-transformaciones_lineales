@@ -1,6 +1,6 @@
 # Póster del proyecto (90 × 120 cm, vertical)
 
-Un solo póster para imprimir en litografía, en PowerPoint editable y en PDF: **Álgebra y Geometría Analítica · Álgebra Lineal Aplicada — Simulaciones 3D del agua**. Reúne la serie de simuladores hídricos 3D (ocho simuladores, del páramo al océano) y el simulador 9, el proyecto de Álgebra Lineal Aplicada (transformaciones lineales T1–T6 en R² y R³). Lleva la introducción, los nueve simuladores con su escena 3D y su código QR, cómo se usan, las matemáticas, el informe con código QR y, en el pie, los cuatro cursos con sus docentes.
+Un solo póster para imprimir en litografía, en PowerPoint editable y en PDF: **Álgebra y Geometría Analítica · Álgebra Lineal Aplicada — Simulaciones 3D del agua**. Reúne la serie de simuladores hídricos 3D (ocho simuladores, del páramo al océano) y el simulador 9, el proyecto de Álgebra Lineal Aplicada (transformaciones lineales T1–T6 en R² y R³). Lleva la introducción, los nueve simuladores con su escena 3D y su código QR, cómo se usan, las matemáticas, el informe con código QR y, en el pie, los tres cursos con sus docentes.
 
 Sale en `POSTER/` (raíz del repositorio):
 
@@ -13,7 +13,7 @@ Sale en `POSTER/` (raíz del repositorio):
 
 ## Para cambiar un texto
 
-- **Docentes**: están en el pie, un cuadro por curso («Docentes de Álgebra y Geometría Analítica», «Docentes de Álgebra Lineal Aplicada», «Docentes de Introducción a las Ciencias del Agua y a la Tecnología» y «Docentes de Introducción a la Ingeniería del Agua», con la profesora de química Katherine Obeid). Si se cambia un nombre en PowerPoint, hay que cambiarlo también en `poster.cjs` (lista `cursos`) para que no se pierda al regenerar.
+- **Docentes**: están en el pie, un cuadro por curso («Docentes de Álgebra y Geometría Analítica», «Docentes de Álgebra Lineal Aplicada» y «Docentes de Introducción a las Ciencias del Agua y a la Tecnología», donde va la profesora de química Katherine Obeid). Si se cambia un nombre en PowerPoint, hay que cambiarlo también en `poster.cjs` (lista `cursos`) para que no se pierda al regenerar.
 - Los nombres de los objetos (panel Selección de PowerPoint) dicen qué es cada cosa: «Título del póster», «Texto de la introducción», «Franja de transformaciones lineales», «QR del simulador 9»…
 
 ## Para la imprenta

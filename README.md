@@ -65,8 +65,7 @@ Proyecto integrador de primer semestre, Santa Marta, 2026-II · Institución Uni
 - **Autores:** Andrés Mauricio Peñaloza Fernández y Eliana Carolina María Wong Lubo.
 - **Álgebra y Geometría Analítica:** Luis Mario Duarte Sánchez.
 - **Álgebra lineal aplicada:** Ellery Gregorio Chacuto López.
-- **Introducción a las Ciencias del Agua y a la Tecnología:** David Ricardo De León Pérez y Jaris Jesid González Moreno.
-- **Introducción a la Ingeniería del Agua:** Katherine Obeid.
+- **Introducción a las Ciencias del Agua y a la Tecnología:** David Ricardo De León Pérez, Jaris Jesid González Moreno y Katherine Obeid.
 
 ## Cómo citar
 
