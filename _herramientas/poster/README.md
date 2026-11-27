@@ -21,7 +21,7 @@ Sale en `POSTER/` (raíz del repositorio):
 - Entregar `…_imprenta.pdf`. Tamaño final 90 × 120 cm (vertical); el fondo y las fotos llegan hasta el sangrado. Los textos del cuerpo quedan a 3.3 cm del corte, los de la portada a 2.8 cm y los del pie a 1.4 cm.
 - Las fuentes (Calibri y Cambria, o sus equivalentes métricas Carlito y Caladea) van incrustadas en el PDF.
 - Las escenas de la serie están a 1 500 × 1 000 px, las del simulador 9 (visor con la matriz) a 1 644 × 1 232 px y la portada a 3 600 × 1 800 px: suficiente para un póster que se mira a un metro. Los diez códigos QR (nueve simuladores y la página del repositorio) se dibujan de 4.5 a 7 cm con corrección de errores Q y se verificaron decodificando el PDF; conviene probarlos con el celular en la prueba de color.
-- Los QR abren `https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/…`: el repositorio debe tener GitHub Pages activado (Settings → Pages → rama `main`, carpeta `/ (root)`).
+- Los QR abren `https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/…`: el repositorio debe tener GitHub Pages activado (Settings → Pages → rama `main`, carpeta `/ (root)`).
 - Color: el PDF va en RGB; la litografía lo convierte a CMYK con su perfil. Si piden CMYK, hay que pedir la prueba de color antes del tiraje (los azules del agua son los que más cambian).
 
 ## Cómo se arma

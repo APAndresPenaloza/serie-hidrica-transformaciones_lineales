@@ -2,7 +2,7 @@
 
 Nueve simuladores web en 3D para estudiar el agua de Colombia con álgebra y geometría analítica y álgebra lineal aplicada. Los ocho de la **serie hídrica** van del páramo al océano (laguna, lago, río, ciénaga, delta, costa, océano y el sistema conectado que los une) y el **simulador 9**, el proyecto de Álgebra Lineal Aplicada, aplica transformaciones lineales **T(x) = Ax** en R² y R³ a las estaciones hidrométricas de un río y a los puntos de su cuenca. Cada simulador trae su informe, su manual de uso y la pestaña Informe con código QR; el repositorio incluye además los recorridos en video y el póster de 90 × 120 cm.
 
-**Página del proyecto:** https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/
+**Página del proyecto:** https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/
 
 ## Los simuladores
 
@@ -35,7 +35,7 @@ En el simulador 9, el ángulo α = arctan(1/7) ≈ 8.13° del tramo de río entr
 
 ## Publicar el sitio
 
-En **Settings → Pages** elija **Deploy from a branch**, rama `main`, carpeta `/ (root)` y pulse **Save**. En uno o dos minutos el sitio queda en `https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/`; los códigos QR del póster y de la pestaña Informe apuntan ahí.
+En **Settings → Pages** elija **Deploy from a branch**, rama `main`, carpeta `/ (root)` y pulse **Save**. En uno o dos minutos el sitio queda en `https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/`; los códigos QR del póster y de la pestaña Informe apuntan ahí.
 
 ## Usarlo en el computador
 
@@ -69,7 +69,7 @@ Proyecto integrador de primer semestre, Santa Marta, 2026-II · Institución Uni
 
 ## Cómo citar
 
-Peñaloza Fernández, A. M., y Wong Lubo, E. C. M. (2026). *Simulaciones 3D del agua: álgebra y geometría analítica y álgebra lineal aplicada* [Software]. GitHub. https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/
+Peñaloza Fernández, A. M., y Wong Lubo, E. C. M. (2026). *Simulaciones 3D del agua: álgebra y geometría analítica y álgebra lineal aplicada* [Software]. GitHub. https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/
 
 ## Bibliotecas de terceros
 

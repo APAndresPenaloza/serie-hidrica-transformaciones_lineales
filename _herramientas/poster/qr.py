@@ -3,7 +3,7 @@ import os
 from urllib.parse import quote
 import segno
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/'
+SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/'
 SIMS = {'lagunas': 'Lagunas', 'lagos': 'Lagos', 'rios': 'Rios exorreicos', 'cienagas': 'Cienagas', 'deltas': 'Deltas',
         'costas': 'Costas', 'oceanos': 'Oceanos', 'sistema': 'Sistema conectado'}
 os.makedirs(os.path.join(AQUI, 'imagenes'), exist_ok=True)

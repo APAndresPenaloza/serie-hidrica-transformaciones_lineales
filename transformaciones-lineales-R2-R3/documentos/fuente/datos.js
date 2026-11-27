@@ -10,8 +10,8 @@ const ref = leer('datos/referencia.json');
 const val = leer('datos/validacion_cruzada.json');
 const js = leer('datos/resultados_js.json');
 
-const SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/';
-const REPO = 'https://github.com/APAndresPenaloza/serie-h-drica_-_transformaciones_lineales';
+const SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/';
+const REPO = 'https://github.com/APAndresPenaloza/serie-hidrica-transformaciones_lineales';
 
 // Integrantes del grupo y profesores (portadas, pies y metadatos de los documentos)
 const AUTORES = ['Andrés Mauricio Peñaloza Fernández', 'Eliana Carolina María Wong Lubo'];

@@ -5,7 +5,7 @@ Autores: Andrés Mauricio Peñaloza Fernández, Eliana Carolina María Wong Lubo
 USM · Programa de Ingeniería del Agua y Desarrollo Sostenible · Facultad de Ingeniería.
 
 ## Repositorio integrado (2026-11-27)
-APAndresPenaloza/serie-h-drica_-_transformaciones_lineales (GitHub Pages: apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/)
+APAndresPenaloza/serie-hidrica-transformaciones_lineales (GitHub Pages: apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/)
 reúne esta serie y el proyecto de Álgebra Lineal Aplicada (transformaciones lineales en R² y R³, T1–T6; carpeta
 `transformaciones-lineales-R2-R3/`, simulador 9; antes repo PROYECTOS_DE_ALGEBRA_LINEAL…). El «Simulador 3D de
 transformaciones lineales» (red, embalse, planta) NO es el proyecto de álgebra lineal y no va en el repositorio. SITIO de respaldo de informe.js, extraer.cjs y rios_informe.cjs ya apunta al repo nuevo. sincronizar.mjs

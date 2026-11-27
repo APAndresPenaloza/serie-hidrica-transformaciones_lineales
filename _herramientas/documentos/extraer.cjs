@@ -217,7 +217,7 @@ const path = require('path');
   execFileSync('pdftoppm', ['-r', '110', '-f', '1', '-l', '1', '-png', '-singlefile', pdf, path.join(out, 'img', 'informe_hoja')]);
   const paginas = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [pdf]).toString())?.[1] ?? 0);
   // El simulador abierto desde el QR (en local: la misma dirección, con el servidor de la prueba)
-  const SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/';
+  const SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/';
   const local = ejemplo.url.replace(SITIO, new URL('..', url).href);
   page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1.5 });
   page.on('pageerror', (e) => errores.push('PAGEERROR(qr) ' + e.message));

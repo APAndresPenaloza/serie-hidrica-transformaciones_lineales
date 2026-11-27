@@ -14,8 +14,8 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const t = (x, d = 4) => LX.txt(x, d);
-  const SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/';
-  const REPO = 'https://github.com/APAndresPenaloza/serie-h-drica_-_transformaciones_lineales';
+  const SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/';
+  const REPO = 'https://github.com/APAndresPenaloza/serie-hidrica-transformaciones_lineales';
 
   const CSS_HOJA = `
   .hoja{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;color:#14212b;background:#fff;max-width:820px;margin:0 auto;padding:46px 54px;border:1px solid #cbd8df;border-radius:4px;box-shadow:0 10px 30px -18px rgba(13,33,50,.6);line-height:1.5;font-size:15px}

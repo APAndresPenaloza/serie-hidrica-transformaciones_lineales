@@ -20,7 +20,7 @@
 import qrcode from './qr.js';
 
 /** Página pública de la serie: el QR apunta allí aunque el informe se arme en una copia local. */
-export const SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/';
+export const SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/';
 const CREDITOS = 'Serie de simuladores hídricos 3D · Ingeniería del Agua y Desarrollo Sostenible · Institución Universitaria de Santa Marta (USM).';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

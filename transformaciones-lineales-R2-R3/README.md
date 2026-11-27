@@ -6,10 +6,10 @@ Es el simulador 9 de [Simulaciones 3D del agua · Álgebra y Geometría Analíti
 
 | | Enlace |
 |---|---|
-| Simulador | https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/ |
-| Informe del proyecto (APA 7) | https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/informe.html |
-| Manual de usuario | https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/manual.html |
-| Escrito: importancia de las transformaciones lineales | https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/escrito.html |
+| Simulador | https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/ |
+| Informe del proyecto (APA 7) | https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/informe.html |
+| Manual de usuario | https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/manual.html |
+| Escrito: importancia de las transformaciones lineales | https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/escrito.html |
 
 ![Códigos QR del simulador, el informe, el manual, el escrito y el repositorio](img/qr/qr_conjunto.png)
 
@@ -115,7 +115,7 @@ Profesor principal: PhD Ellery G. Chacuto López (Álgebra Lineal Aplicada). Pro
 
 ## Cómo citar
 
-Peñaloza Fernández, A. M. y Wong Lubo, E. C. M. (2026). *Transformaciones lineales en R² y R³ aplicadas a la ingeniería del agua: simulador 3D* (Versión 1.0) [Software]. GitHub. https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/transformaciones-lineales-R2-R3/
+Peñaloza Fernández, A. M. y Wong Lubo, E. C. M. (2026). *Transformaciones lineales en R² y R³ aplicadas a la ingeniería del agua: simulador 3D* (Versión 1.0) [Software]. GitHub. https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/transformaciones-lineales-R2-R3/
 
 Guía del proyecto: Chacuto López, E. G. (2026). *Proyectos de álgebra lineal: Programa de Ingeniería del Agua*. Universidad de Santa Marta.
 

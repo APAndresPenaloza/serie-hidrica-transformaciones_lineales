@@ -239,7 +239,7 @@ async function icono(Comp, color = 'FFFFFF') {
   img({ path: IMG('qr_serie.png'), x: M + 0.06, y: yp + 0.61, w: qp, h: qp, objectName: 'QR del repositorio' });
   txt([
     { text: 'apandrespenaloza.github.io/', options: { bold: true, color: C.blanco, breakLine: true } },
-    { text: 'serie-h-drica_-_transformaciones_lineales', options: { bold: true, color: C.blanco, breakLine: true } },
+    { text: 'serie-hidrica-transformaciones_lineales', options: { bold: true, color: C.blanco, breakLine: true } },
     { text: 'Simuladores, informes, manuales, videos y póster', options: { color: C.cielo, fontSize: 19, breakLine: true } },
     { text: 'Ingeniería del Agua y Desarrollo Sostenible · USM · 2026-II', options: { color: C.suave, fontSize: 16 } },
   ], { x: M + qp + 0.45, y: yp + 0.5, w: 6.75, h: 2.5, fontSize: 23, valign: 'middle', lineSpacingMultiple: 1.02, objectName: 'Página del repositorio' });

@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const SITIO = 'https://apandrespenaloza.github.io/serie-h-drica_-_transformaciones_lineales/';
+const SITIO = 'https://apandrespenaloza.github.io/serie-hidrica-transformaciones_lineales/';
 const CARPETA = 'simulador-hidrico-3D - Rios exorreicos';
 
 (async () => {
