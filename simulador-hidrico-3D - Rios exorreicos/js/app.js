@@ -3879,6 +3879,43 @@ function anunciarCompartido(e) {
 let escena = null;
 let experimento = null;
 
+/** Arma la vista 3D (después de pintar el panel) y espera su primer cuadro. */
+async function crearEscena(vistaCompartida) {
+  const contenedor = document.getElementById('escena');
+  const e = new Escena(contenedor, { onSeleccion: seleccionDesdeEscena, onCasa: (id) => { elegirCasa(id); mostrarTab('vivienda'); } });
+  escena = e;
+  actualizarEscena();                  // el estado entra antes de iniciar: se compila la escena tal como se verá
+  let ok = false;
+  try {
+    ok = e.iniciar();
+  } catch (err) {
+    console.error(err);
+    ok = false;
+  }
+  if (!ok) {
+    sinEscena();
+    return;
+  }
+  // Botones de vista: la escena avisa cuál quedó activa (también cuando cambia sola con la pestaña)
+  const vistas = document.getElementById('vistas');
+  escena.onVista = (v) => vistas.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
+  vistas.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-vista]');
+    if (b) escena.irAVista(b.dataset.vista);
+  });
+  escena.seleccionar(tabActiva);
+  if (vistaCompartida) escena.irAVista(vistaCompartida, true);
+  actualizarEscena();
+  await escena.preparada;
+}
+
+function sinEscena() {
+  escena = null;
+  document.getElementById('sinWebgl').hidden = false;
+  document.getElementById('ayuda').hidden = true;
+  document.getElementById('vistas').hidden = true;
+}
+
 function iniciar() {
   crearPanel();
   ajustarPestanas();
@@ -3887,29 +3924,6 @@ function iniciar() {
   if (fichas.tuberias.exp) experimento = new ExperimentoReynolds(fichas.tuberias.exp.canvas);
   controlesTiempo();
   eventosPlano();
-  const contenedor = document.getElementById('escena');
-  escena = new Escena(contenedor, { onSeleccion: seleccionDesdeEscena, onCasa: (id) => { elegirCasa(id); mostrarTab('vivienda'); } });
-  let ok = false;
-  try {
-    ok = escena.iniciar();
-  } catch (e) {
-    console.error(e);
-    ok = false;
-  }
-  const vistas = document.getElementById('vistas');
-  if (!ok) {
-    escena = null;
-    document.getElementById('sinWebgl').hidden = false;
-    document.getElementById('ayuda').hidden = true;
-    vistas.hidden = true;
-  } else {
-    // Botones de vista: la escena avisa cuál quedó activa (también cuando cambia sola con la pestaña)
-    escena.onVista = (v) => vistas.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
-    vistas.addEventListener('click', (ev) => {
-      const b = ev.target.closest('button[data-vista]');
-      if (b) escena.irAVista(b.dataset.vista);
-    });
-  }
   recalcular();
   BASE_RIO = structuredClone(p);       // la referencia: como queda el simulador al abrirlo
   const compartido = leerEstado();
@@ -3917,7 +3931,6 @@ function iniciar() {
   sincronizarControles();
   mostrarTab(abierto ? tabActiva : 'captacion');
   pintarPanel();
-  actualizarEscena();
   iniciarEnlace();
   if (abierto) anunciarCompartido(compartido);
   window.addEventListener('hashchange', () => {
@@ -3926,13 +3939,21 @@ function iniciar() {
   });
   if (location.hash === '#depurar') {
     window.__sim = {
-      escena, p, sim, cambio, frontera: fronteraActual, aplicar: (fr) => recibirFrontera(fr, 'prueba'), mostrarTab,
+      get escena() { return escena; }, p, sim, cambio, frontera: fronteraActual, aplicar: (fr) => recibirFrontera(fr, 'prueba'), mostrarTab,
       estadoURL, parametrosCambiados, url: () => urlConEstado(adaptadorInforme.carpeta, estadoURL()), informe: () => panelInforme?.crear(),
     };
   }
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => pintarTab(tabActiva));
   requestAnimationFrame(bucle);
-  document.documentElement.dataset.listo = '1';
+  // La vista 3D se arma cuando el panel ya está en pantalla: primero se ven los controles y los resultados.
+  // «listo» se marca con la escena dibujada (las herramientas de capturas y pruebas lo esperan).
+  const marcarListo = () => { document.documentElement.dataset.listo = '1'; };
+  requestAnimationFrame(() => setTimeout(() => {
+    crearEscena(abierto ? compartido.vi : null).catch((err) => {
+      console.error('No se pudo iniciar la escena 3D:', err);
+      sinEscena();
+    }).then(marcarListo);
+  }, 0));
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

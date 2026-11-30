@@ -902,21 +902,29 @@ export function iniciarSimulador(def) {
   };
 
   // ── Arranque ───────────────────────────────────────────────────────────
+  // Primero el panel, que el navegador pinta enseguida; la escena 3D se arma en el cuadro siguiente
+  // y sus sombreadores se compilan sin congelar la página. data-listo = '1' cuando la escena ya dibuja.
+  async function crearEscena(vistaCompartida) {
+    const cont = document.getElementById('escena');
+    const e = new def.Escena(cont, { onSeleccion: (tab) => { mostrarTab(tab); if (window.matchMedia('(max-width: 900px)').matches) document.getElementById(`ficha-${tab}`)?.scrollIntoView({ behavior: 'smooth' }); } });
+    e.alCambiarVista = marcarVista;
+    e.actualizar(p, r, sim);
+    if (!e.iniciar()) {
+      document.getElementById('sinWebgl').hidden = false;
+      return;
+    }
+    escena = e;
+    escena.seleccionar(tabActiva);
+    if (vistaCompartida) escena.irAVista(vistaCompartida, true);
+    escena.actualizar(p, r, sim);
+    await escena.preparada;
+  }
+
   crearPanel();
   ajustarPestanas();
   window.addEventListener('resize', ajustarPestanas);
   document.fonts?.ready?.then(ajustarPestanas);
   crearVistas();
-  if (def.Escena) {
-    const cont = document.getElementById('escena');
-    escena = new def.Escena(cont, { onSeleccion: (tab) => { mostrarTab(tab); if (window.matchMedia('(max-width: 900px)').matches) document.getElementById(`ficha-${tab}`)?.scrollIntoView({ behavior: 'smooth' }); } });
-    escena.alCambiarVista = marcarVista;
-    escena.actualizar(p, r, sim);
-    if (!escena.iniciar()) {
-      document.getElementById('sinWebgl').hidden = false;
-      escena = null;
-    }
-  }
   if (def.escenarioInicial) aplicarEscenario(def.escenarioInicial);
   const compartido = leerEstado();
   const abierto = compartido ? aplicarCompartido(compartido) : false;
@@ -926,7 +934,6 @@ export function iniciarSimulador(def) {
   pintarReloj();
   pintarAlertas();
   iniciarEnlace();
-  escena?.actualizar(p, r, sim);
   if (abierto) anunciarCompartido(compartido);
   // Un enlace con otro estado pegado en esta misma página (solo cambia el «#…»)
   window.addEventListener('hashchange', () => {
@@ -934,7 +941,17 @@ export function iniciarSimulador(def) {
     if (e && aplicarCompartido(e)) anunciarCompartido(e);
   });
   requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(bucle); });
-  document.documentElement.dataset.listo = '1';
+  const marcarListo = () => { document.documentElement.dataset.listo = '1'; };
+  if (def.Escena) {
+    requestAnimationFrame(() => setTimeout(() => {
+      crearEscena(abierto ? compartido.vi : null).catch((err) => {
+        console.error('No se pudo iniciar la escena 3D:', err);
+        document.getElementById('sinWebgl').hidden = false;
+      }).then(marcarListo);
+    }, 0));
+  } else {
+    marcarListo();
+  }
   return window.__sim;
 }
 

@@ -742,6 +742,7 @@ export class Escena {
     el.style.left = '0';
     el.style.pointerEvents = 'none';
     el.style.zIndex = '2';
+    el.classList.add('capa-etiquetas');
     this.contenedor.appendChild(el);
 
     this.scene = new THREE.Scene();
@@ -808,7 +809,22 @@ export class Escena {
     this.reloj = new THREE.Clock();
     this.listo = true;
     if (this.p) this.actualizar(this.p, this.r, this.nivel);
-    r.setAnimationLoop(() => this.animar());
+    // Los sombreadores de lo visible se compilan en paralelo (KHR_parallel_shader_compile) sin congelar la
+    // página; lo oculto (otras pestañas) se compila al mostrarse. «preparada» se cumple con el primer cuadro.
+    const visibles = [];
+    this.scene.traverseVisible((o) => { if (o.material && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) visibles.push(o); });
+    const lote = new THREE.Object3D();
+    lote.children = visibles;              // solo para recorrerlos: no cambia sus padres
+    const compilar = r.compileAsync ? r.compileAsync(lote, this.camara, this.scene) : Promise.resolve();
+    this.preparada = compilar.catch(() => {}).then(() => new Promise((listo) => {
+      this.reloj.getDelta();
+      r.setAnimationLoop(() => this.animar());
+      // Este cuadro corre justo después del primer dibujo (el bucle se pidió antes): el lienzo ya tiene la escena.
+      requestAnimationFrame(() => {
+        this.contenedor.classList.add('escena-lista');
+        listo();
+      });
+    }));
     return true;
   }
 

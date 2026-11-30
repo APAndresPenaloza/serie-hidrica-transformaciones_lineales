@@ -1,7 +1,7 @@
 // Copia el núcleo común (_nucleo) a cada proyecto de la serie y arma su index.html y su
 // package.json a partir de proyecto.json. Uso: node _herramientas/sincronizar.mjs [carpeta…]
 import { cpSync, existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +19,37 @@ const enlaces = (d) => !d ? '' : `
           <a href="${d.gif}" target="_blank" rel="noopener">GIF</a>
         </nav>`;
 
-const plantilla = (m) => `<!doctype html>
+// Módulos que el navegador pide de una vez al abrir la página (<link rel="modulepreload">), en lugar de
+// descubrirlos import por import: el grafo de import estáticos desde js/app.js, los import() con ruta fija
+// y, en el sistema conectado, los modelos de las carpetas hermanas que carga proyectos.js.
+const FUENTES = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,600&display=swap';
+function grafoModulos(dir, extra = []) {
+  const vistos = [];
+  const cola = ['js/app.js', ...extra];
+  while (cola.length) {
+    const rel = cola.shift();
+    if (vistos.includes(rel) || !existsSync(join(dir, rel))) continue;
+    vistos.push(rel);
+    if (rel.startsWith('lib/')) continue;          // three y sus complementos ya están empaquetados
+    const src = readFileSync(join(dir, rel), 'utf8');
+    for (const m of src.matchAll(/(?:^|[;\s])(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|(?:^|[;\s])import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/gm)) {
+      const spec = m[1] || m[2] || m[3];
+      if (spec === 'three') cola.push('lib/three.module.min.js');
+      else if (spec.startsWith('three/addons/')) cola.push('lib/addons/' + spec.slice('three/addons/'.length));
+      else if (spec.startsWith('.')) cola.push(posix.normalize(posix.join(posix.dirname(rel), spec)));
+    }
+  }
+  return vistos;
+}
+function hermanos(p) {
+  if (!p.includes('Sistema conectado')) return [];
+  const conexion = readFileSync(join(nucleo, 'js', 'nucleo', 'conexion.js'), 'utf8');
+  const carpetas = [...conexion.matchAll(/carpeta: '([^']+)'/g)].map((m) => m[1]).filter((c) => c !== p && !c.includes('Rios exorreicos'));
+  return carpetas.flatMap((c) => [`../${c}/js/sistema.js`, `../${c}/js/nodo.js`]);
+}
+const enlacesPrecarga = (lista) => lista.map((m) => `\n  <link rel="modulepreload" href="${encodeURI(m)}">`).join('');
+
+const plantilla = (m, precarga = []) => `<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -29,7 +59,8 @@ const plantilla = (m) => `<!doctype html>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3z' fill='%231C86B8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,600&display=swap">
+  <link rel="stylesheet" href="${FUENTES}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="${FUENTES}"></noscript>
   <link rel="stylesheet" href="css/styles.css">
   <script type="importmap">
     {
@@ -40,7 +71,7 @@ const plantilla = (m) => `<!doctype html>
     }
   </script>
   <script src="lib/chart.umd.js" defer></script>
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>${enlacesPrecarga(precarga)}
 </head>
 <body>
   <header class="barra">
@@ -97,7 +128,7 @@ for (const p of proyectos) {
   const meta = join(dir, 'proyecto.json');
   if (existsSync(meta)) {
     const m = JSON.parse(readFileSync(meta, 'utf8'));
-    writeFileSync(join(dir, 'index.html'), plantilla(m));
+    writeFileSync(join(dir, 'index.html'), plantilla(m, grafoModulos(dir, hermanos(p))));
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: m.paquete, private: true, type: 'module', scripts: { test: 'node --test tests/*.test.js' } }, null, 2) + '\n');
   }
   console.log('sincronizado:', p);
@@ -110,5 +141,15 @@ if (rios && (!pedidas.length || pedidas.some((x) => rios.includes(x)))) {
   // la prueba importa ../js/nucleo/informe.js: en ríos el módulo está en js/
   const prueba = readFileSync(join(nucleo, 'tests', 'informe.test.js'), 'utf8').replace("'../js/nucleo/informe.js'", "'../js/informe.js'");
   writeFileSync(join(raiz, rios, 'tests', 'informe.test.js'), prueba);
-  console.log('sincronizado (informe y QR):', rios);
+  // Su index.html también es propio: se le ponen las fuentes sin bloquear el primer pintado y la precarga
+  // de sus módulos (se rehace cada vez, así sigue al día si cambian los import)
+  const indice = join(raiz, rios, 'index.html');
+  const html = readFileSync(indice, 'utf8')
+    .replace(/\n[ \t]*<link rel="modulepreload"[^>]*>/g, '')
+    .replace(/\n[ \t]*<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^<]*<\/noscript>/g, '')
+    .replace(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]*)"[^>]*>/, (_, url) =>
+      `<link rel="stylesheet" href="${url}" media="print" onload="this.media='all'">\n  <noscript><link rel="stylesheet" href="${url}"></noscript>`)
+    .replace('<script type="module" src="js/app.js"></script>', (s) => s + enlacesPrecarga(grafoModulos(join(raiz, rios))));
+  writeFileSync(indice, html);
+  console.log('sincronizado (informe, QR y cabecera):', rios);
 }

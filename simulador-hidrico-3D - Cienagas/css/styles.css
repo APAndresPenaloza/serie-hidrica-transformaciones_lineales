@@ -176,7 +176,10 @@ body {
   min-height: 320px;
   background: #CFE2E8;
 }
-.escena canvas { display: block; touch-action: none; }
+.escena canvas { display: block; touch-action: none; transition: opacity 0.35s ease; }
+/* Mientras se compilan los sombreadores la escena muestra su fondo; luego aparece con un fundido */
+.escena:not(.escena-lista) canvas { opacity: 0; }
+.escena:not(.escena-lista) .capa-etiquetas { visibility: hidden; }
 
 .ayuda, .leyenda, .sin-webgl {
   position: absolute;

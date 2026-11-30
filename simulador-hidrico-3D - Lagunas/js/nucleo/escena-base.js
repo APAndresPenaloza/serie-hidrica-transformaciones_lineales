@@ -314,6 +314,7 @@ export class EscenaBase {
 
     this.etiquetador = new CSS2DRenderer();
     const el = this.etiquetador.domElement;
+    el.classList.add('capa-etiquetas');
     Object.assign(el.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none', zIndex: '2' });
     this.contenedor.appendChild(el);
 
@@ -346,7 +347,23 @@ export class EscenaBase {
     this.t = 0;
     this.listo = true;
     if (this.p) this.aplicar(this.p, this.r, this.sim);
-    r.setAnimationLoop(() => this.animar());
+    // Los sombreadores se compilan en paralelo (KHR_parallel_shader_compile) sin congelar la página;
+    // la escena empieza a dibujarse cuando están listos. «preparada» se cumple con el primer cuadro.
+    // Solo los objetos visibles: lo que está oculto (otras pestañas) se compila al mostrarse, como antes.
+    const visibles = [];
+    this.scene.traverseVisible((o) => { if (o.material && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) visibles.push(o); });
+    const lote = new THREE.Object3D();
+    lote.children = visibles;              // solo para recorrerlos: no cambia sus padres
+    const compilar = r.compileAsync ? r.compileAsync(lote, this.camara, this.scene) : Promise.resolve();
+    this.preparada = compilar.catch(() => {}).then(() => new Promise((listo) => {
+      this.reloj.getDelta();
+      r.setAnimationLoop(() => this.animar());
+      // Este cuadro corre justo después del primer dibujo (el bucle se pidió antes): el lienzo ya tiene la escena.
+      requestAnimationFrame(() => {
+        this.contenedor.classList.add('escena-lista');
+        listo();
+      });
+    }));
     return true;
   }
 

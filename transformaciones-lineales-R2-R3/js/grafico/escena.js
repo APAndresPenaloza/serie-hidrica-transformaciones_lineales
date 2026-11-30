@@ -82,7 +82,9 @@
       if ('IntersectionObserver' in raiz) {
         new IntersectionObserver(e => { this._visible = e[0].isIntersecting; }).observe(contenedor);
       }
-      requestAnimationFrame(this._bucle);
+      // El primer cuadro (compila los sombreadores del brillo y del suavizado) espera a que el panel ya se
+      // haya pintado: primero se ven los controles y las ecuaciones; la vista 3D aparece justo después.
+      requestAnimationFrame(() => setTimeout(() => requestAnimationFrame(this._bucle), 0));
     }
 
     /* ---------------------------------------------------------- render */
@@ -677,6 +679,7 @@
       }
       this.controles.update();
       this._render();
+      if (!this._dibujada) { this._dibujada = true; this.cont.classList.add('escena-lista'); }
       if (this.alDibujar) this.alDibujar();
     }
   }

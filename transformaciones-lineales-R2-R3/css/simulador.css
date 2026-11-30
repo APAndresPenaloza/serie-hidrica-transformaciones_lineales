@@ -213,7 +213,9 @@ table.puntos button:hover { color: var(--mal); }
 }
 @media (max-width: 980px) { .visor { height: 62vh; min-height: 380px; } }
 .lienzo { position: absolute; inset: 0; }
-.lienzo canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.lienzo canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.35s ease; }
+.lienzo:not(.escena-lista) canvas { opacity: 0; }          /* hasta que el lienzo tenga su primer cuadro */
+.lienzo:not(.escena-lista) .capa-etq { visibility: hidden; }
 .lienzo canvas:active { cursor: grabbing; }
 .capa-etq { position: absolute; inset: 0; pointer-events: none; }
 
